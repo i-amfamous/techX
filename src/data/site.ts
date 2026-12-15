@@ -362,8 +362,8 @@ export const projects: Project[] = [
       'A web platform for students and staff to submit academic or administrative reports, track progress, and communicate with the responsible department through a structured resolution workflow.',
     tags: ['Web application', 'Education', 'Issue tracking'],
     url: 'https://campus-resolve-web.onrender.com/',
-    image: '/work/campus-resolve.png',
-    imageAlt: 'Campus Resolve web platform homepage.',
+    image: '/work/campus-resolve.jpg',
+    imageAlt: 'Campus Resolve web platform homepage screenshot.',
   },
 ];
 
