@@ -4,7 +4,7 @@ services:
     env: node
     plan: free
     buildCommand: npm run build
-    startCommand: npx serve -l ${PORT} -s dist
+    startCommand: npx serve -s dist -l $PORT
     autoDeploy: true
     envVars:
       - key: NODE_ENV
