@@ -40,7 +40,7 @@ function HeroVisual() {
               <i />
               <i />
             </span>
-            <span className="hero-visual__url">famoustechx.onrender.com</span>
+            <span className="hero-visual__url">techxofficial.onrender.com</span>
             <span className="hero-visual__chrome-mark" aria-hidden="true">
               <XMark />
             </span>

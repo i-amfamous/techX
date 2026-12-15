@@ -337,7 +337,7 @@ export const projects: Project[] = [
     description:
       'A multi-tenant platform that brought students, teachers, classes, scores, report cards, announcements, and analytics into one secure workspace instead of scattered files.',
     tags: ['Web application', 'Education', 'SaaS'],
-    url: 'https://famoustechx.onrender.com/',
+    url: 'https://techxofficial.onrender.com/',
     image: '/work/famous-techx.jpg',
     imageAlt: 'Famous TechX landing page with its school management dashboard preview.',
   },
