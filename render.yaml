@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: techx-website
+    env: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npx serve -l ${PORT} -s dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BREVO_API_KEY
+        fromSecret: BREVO_API_KEY
+      - key: BREVO_SENDER_EMAIL
+        value: nganbewuborijaamos@gmail.com
+      - key: INQUIRY_TO_EMAIL
+        value: nganbewuborijaamos@gmail.com
+    # Dockerfile path is auto-detected for Node services
+    # The build outputs to dist/ which is the publish directory
