@@ -365,6 +365,18 @@ export const projects: Project[] = [
     image: '/work/campus-resolve.jpg',
     imageAlt: 'Campus Resolve web platform homepage screenshot.',
   },
+  {
+    id: 'tradesure',
+    index: '07',
+    title: 'TradeSure',
+    subtitle: 'Milestone escrow platform',
+    description:
+      'AI-drafted agreement terms and USDC milestone escrow for small businesses. Sellers get paid when proof of delivery is approved, and every completed trade is recorded onchain on Solana.',
+    tags: ['Web application', 'Fintech', 'Solana'],
+    url: 'https://tradesure-demo.vercel.app/',
+    image: '/work/tradesure.jpg',
+    imageAlt: 'TradeSure homepage with the headline “Turn a chat deal into a paid agreement.”',
+  },
 ];
 
 export const processSteps: ProcessStep[] = [
