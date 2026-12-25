@@ -115,7 +115,7 @@ export function Header() {
         <div
           id="mobile-menu"
           ref={menuRef}
-          className="mobile-menu"
+          className={`mobile-menu${path === '/studio' ? '' : ' mobile-menu--soft'}`}
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"

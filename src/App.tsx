@@ -117,7 +117,7 @@ function Site() {
   };
 
   return (
-    <>
+    <div className={`site-app${path === '/studio' ? ' site-app--studio' : ''}`}>
       {/* First tab stop on purpose: keyboard users can jump the nav. */}
       <a className="skip-link" href="#main">
         Skip to content
@@ -128,7 +128,7 @@ function Site() {
       <main id="main">{page()}</main>
 
       <Footer />
-    </>
+    </div>
   );
 }
 

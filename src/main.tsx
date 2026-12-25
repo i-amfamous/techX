@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 // from App's tree) must come after it so section styles can override them.
 import './styles/base.css';
 import App from './App';
+import './styles/design-system.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
