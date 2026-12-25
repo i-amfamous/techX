@@ -2,21 +2,21 @@
   --page: #ffffff;
   --page-2: #f6f7f9;
   --card: #ffffff;
-  --cream: #f3f4f6;
-  --sage: #eef2ff;
-  --ink: #0f172a;
-  --ink-2: #111827;
-  --ink-3: #1f2937;
-  --body: #475569;
-  --muted: #64748b;
-  --line: #e5e7eb;
-  --line-strong: #d1d5db;
+  --cream: #f4f6f4;
+  --sage: #ecf6ef;
+  --ink: #0f1714;
+  --ink-2: #141f1b;
+  --ink-3: #1f2e28;
+  --body: #4b5551;
+  --muted: #64706b;
+  --line: #e4e7e5;
+  --line-strong: #ced5d1;
   --line-dark: rgba(255, 255, 255, 0.14);
   --line-dark-soft: rgba(255, 255, 255, 0.08);
-  --accent: #2563eb;
-  --accent-ink: #1d4ed8;
-  --accent-wash: #eff6ff;
-  --focus: #2563eb;
+  --accent: #16a34a;
+  --accent-ink: #15803d;
+  --accent-wash: #ecfdf5;
+  --focus: #16a34a;
 
   /* Type */
   --font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;

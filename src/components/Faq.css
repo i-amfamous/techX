@@ -23,10 +23,13 @@
 }
 
 .faq__list {
-  padding: 4px clamp(18px, 2.4vw, 26px);
+  padding: 6px clamp(20px, 2.6vw, 28px);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
+  border-radius: 26px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcfb 100%);
+  box-shadow:
+    0 18px 40px -28px rgba(15, 23, 20, 0.18),
+    0 2px 8px rgba(15, 23, 20, 0.03);
 }
 
 .faq-item + .faq-item {
@@ -76,9 +79,9 @@
 }
 
 .faq-item.is-open .faq-item__icon {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border-color: #0b2219;
+  background: #0b2219;
+  color: #4ade80;
   transform: rotate(180deg);
 }
 

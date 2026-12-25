@@ -1,21 +1,21 @@
 /* Shared soft-neutral theme for every route except the explicitly preserved Studio page. */
 .site-app:not(.site-app--studio) {
-  --page: #f1f3f6;
-  --page-2: #e9edf2;
+  --page: #f5f6f7;
+  --page-2: #edf0f2;
   --card: #ffffff;
-  --cream: #f5f6f7;
-  --sage: #edf2f8;
-  --ink: #17191d;
-  --ink-2: #252a31;
-  --ink-3: #39414c;
-  --body: #59616c;
-  --muted: #636b76;
-  --line: #e4e7ec;
-  --line-strong: #d3d9e1;
-  --accent: #2563eb;
-  --accent-ink: #1d4ed8;
-  --accent-wash: #eff6ff;
-  --focus: #2563eb;
+  --cream: #f4f6f4;
+  --sage: #ecf6ef;
+  --ink: #0f1714;
+  --ink-2: #17211d;
+  --ink-3: #24332c;
+  --body: #4b5551;
+  --muted: #64706b;
+  --line: #e2e6e4;
+  --line-strong: #cdd5d1;
+  --accent: #16a34a;
+  --accent-ink: #15803d;
+  --accent-wash: #ecfdf5;
+  --focus: #16a34a;
   --radius: 24px;
   --radius-md: 20px;
   --radius-sm: 14px;
@@ -70,18 +70,28 @@
   box-shadow: 0 5px 16px rgba(31, 41, 55, 0.08);
 }
 
-.site-app:not(.site-app--studio) .btn--ink,
+.site-app:not(.site-app--studio) .btn--ink {
+  background: #0b2219;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(11, 34, 25, 0.22);
+}
+
+.site-app:not(.site-app--studio) .btn--ink:hover {
+  background: #153c2e;
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(11, 34, 25, 0.28);
+}
+
 .site-app:not(.site-app--studio) .btn--accent {
   background: var(--accent);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.22);
 }
 
-.site-app:not(.site-app--studio) .btn--ink:hover,
 .site-app:not(.site-app--studio) .btn--accent:hover {
-  background: #1d4ed8;
+  background: var(--accent-ink);
   color: #ffffff;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 12px 24px rgba(22, 163, 74, 0.28);
 }
 
 .site-app:not(.site-app--studio) .btn--bone {
@@ -91,7 +101,7 @@
 }
 
 .site-app:not(.site-app--studio) .btn--bone:hover {
-  border-color: #d7e6fc;
+  border-color: #bbf7d0;
   background: var(--accent-wash);
   color: var(--accent-ink);
 }
@@ -99,30 +109,21 @@
 .site-app:not(.site-app--studio) .btn--outline {
   border-color: var(--line);
   background: var(--card);
-  box-shadow: 0 4px 14px rgba(31, 41, 55, 0.05);
+  box-shadow: 0 4px 14px rgba(15, 23, 20, 0.05);
 }
 
 .site-app:not(.site-app--studio) .btn--outline:hover {
-  border-color: #c7dcfb;
+  border-color: #bbf7d0;
   background: var(--accent-wash);
   color: var(--accent-ink);
 }
 
 .site-app:not(.site-app--studio) :is(
-  .home-card,
-  .service,
-  .solution,
-  .process-step,
-  .review,
-  .project,
-  .highlight,
   .highlights__stats > div,
   .highlights__cta,
   .contact-form,
   .contact-result,
-  .faq__list,
   .hero-art:not(.hero-art--work),
-  .cta-band__panel,
   .hero-visual__window,
   .hero-visual__mini
 ) {
@@ -130,51 +131,22 @@
   border-radius: var(--radius-md);
   background-color: var(--card);
   box-shadow:
-    0 14px 32px -26px rgba(31, 41, 55, 0.24),
-    0 2px 8px rgba(31, 41, 55, 0.035),
+    0 14px 32px -26px rgba(15, 23, 20, 0.22),
+    0 2px 8px rgba(15, 23, 20, 0.035),
     inset 0 1px 0 rgba(255, 255, 255, 0.84);
 }
 
-.site-app:not(.site-app--studio) :is(
-  .home-card,
-  .solution,
-  .process-step,
-  .review,
-  .project,
-  .highlight
-):hover {
-  transform: translateY(-3px);
-  border-color: var(--line-strong);
-  box-shadow:
-    0 20px 38px -26px rgba(31, 41, 55, 0.24),
-    0 3px 9px rgba(31, 41, 55, 0.045),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.site-app:not(.site-app--studio) .home-card:hover {
-  background: var(--card);
-  color: var(--ink);
-}
-
-.site-app:not(.site-app--studio) .home-card:hover .home-card__top {
-  color: var(--accent-ink);
-}
-
-.site-app:not(.site-app--studio) .home-card:hover .home-card__text {
-  color: var(--body);
-}
-
 .site-app:not(.site-app--studio) .service.is-open {
-  border-color: #c8dcf8;
+  border-color: #bbf7d0;
   box-shadow:
-    0 18px 38px -30px rgba(31, 41, 55, 0.24),
-    0 0 0 3px rgba(37, 99, 235, 0.07);
+    0 18px 38px -30px rgba(15, 23, 20, 0.24),
+    0 0 0 3px rgba(22, 163, 74, 0.09);
 }
 
 .site-app:not(.site-app--studio) .service.is-open .service__icon,
 .site-app:not(.site-app--studio) .service.is-open .service__toggle,
 .site-app:not(.site-app--studio) .faq-item.is-open .faq-item__icon {
-  border-color: #d7e6fc;
+  border-color: #bbf7d0;
   background: var(--accent-wash);
   color: var(--accent-ink);
 }
@@ -186,7 +158,7 @@
 
 .site-app:not(.site-app--studio) .project__chip,
 .site-app:not(.site-app--studio) .highlight__badge {
-  border-color: #d9e7fa;
+  border-color: #bbf7d0;
 }
 
 .site-app:not(.site-app--studio) .solution__tag,
@@ -250,7 +222,7 @@
 }
 
 .site-app:not(.site-app--studio) .choice:has(input:checked) {
-  border-color: #b9d5fb;
+  border-color: #86efac;
   background: var(--accent-wash);
   color: var(--accent-ink);
 }
@@ -276,109 +248,38 @@
   color: var(--ink);
 }
 
+/* Closing CTA keeps the dark forest-obsidian studio card treatment on all pages. */
 .site-app:not(.site-app--studio) .cta-band--ink {
-  --cta-title: var(--ink);
-  --cta-text: var(--body);
-  --cta-muted: var(--muted);
-  --cta-line: var(--line);
-  --cta-panel: var(--card);
   background: var(--page-2);
 }
 
 .site-app:not(.site-app--studio) .cta-band--ink .btn--bone {
-  background: var(--accent);
-  color: #ffffff;
+  background: #ffffff;
+  color: #0b2219;
+  border-color: transparent;
 }
 
 .site-app:not(.site-app--studio) .cta-band--ink .btn--bone:hover {
-  background: #1d4ed8;
-  color: #ffffff;
+  background: #22c55e;
+  color: #052e16;
 }
 
 .site-app:not(.site-app--studio) .cta-band--accent {
-  --cta-line: #dbeafe;
+  --cta-line: #bbf7d0;
 }
 
-.site-app:not(.site-app--studio) .footer {
-  background: var(--page);
-  color: var(--ink);
-}
-
-.site-app:not(.site-app--studio) .footer.on-ink {
-  --focus: #2563eb;
-  color: var(--ink);
-}
-
-.site-app:not(.site-app--studio) .footer__panel {
-  border-color: var(--line);
-  background: var(--card);
-  color: var(--ink);
-}
-
-.site-app:not(.site-app--studio) .footer__panel::after {
-  background: var(--page);
-}
-
-.site-app:not(.site-app--studio) .footer__top,
-.site-app:not(.site-app--studio) .footer__main,
-.site-app:not(.site-app--studio) .footer__brand {
-  border-color: var(--line);
-}
-
-.site-app:not(.site-app--studio) .footer__top h2,
-.site-app:not(.site-app--studio) .footer__statement {
-  color: var(--ink);
-}
-
-.site-app:not(.site-app--studio) .footer__eyebrow,
-.site-app:not(.site-app--studio) .footer__brand p,
-.site-app:not(.site-app--studio) .footer__newsletter > p:not(.footer__col-title),
-.site-app:not(.site-app--studio) .footer__disclaimer,
-.site-app:not(.site-app--studio) .footer__bottom {
-  color: var(--muted);
-}
-
-.site-app:not(.site-app--studio) .footer__col-title {
-  color: var(--ink-2);
-}
-
-.site-app:not(.site-app--studio) .footer__cols a,
-.site-app:not(.site-app--studio) .footer__top-link {
-  color: var(--body);
-}
-
-.site-app:not(.site-app--studio) .footer__cols a:hover,
-.site-app:not(.site-app--studio) .footer__top-link:hover {
-  color: var(--accent-ink);
-}
-
-.site-app:not(.site-app--studio) .footer__socials {
-  background: var(--page);
-}
-
-.site-app:not(.site-app--studio) .footer__socials a {
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 0 5px 16px rgba(31, 41, 55, 0.09);
-}
-
-.site-app:not(.site-app--studio) .footer__socials a:hover {
-  border-color: #c8dcf8;
-  background: var(--accent-wash);
-  color: var(--accent-ink);
-}
+/* Footer uses its own shades-of-black palette across all routes. */
 
 .mobile-menu--soft {
-  --page: #f1f3f6;
-  --page-2: #e9edf2;
+  --page: #f5f6f7;
+  --page-2: #edf0f2;
   --card: #ffffff;
-  --ink: #17191d;
-  --muted: #636b76;
-  --line-dark: rgba(23, 25, 29, 0.12);
-  --accent: #2563eb;
-  --accent-ink: #1d4ed8;
-  --accent-wash: #eff6ff;
+  --ink: #0f1714;
+  --muted: #64706b;
+  --line-dark: rgba(15, 23, 20, 0.12);
+  --accent: #16a34a;
+  --accent-ink: #15803d;
+  --accent-wash: #ecfdf5;
 
   background: var(--page);
   color: var(--ink);
@@ -417,7 +318,7 @@
 }
 
 .mobile-menu--soft .btn--bone:hover {
-  border-color: #bfdbfe;
+  border-color: #bbf7d0;
   background: var(--accent-wash);
   color: var(--accent-ink);
 }
@@ -425,7 +326,7 @@
 .mobile-menu--soft .mobile-menu__list a[aria-current='page'] .mobile-menu__icon,
 .mobile-menu--soft .mobile-menu__list a:hover .mobile-menu__icon,
 .mobile-menu--soft .mobile-menu__list a:focus-visible .mobile-menu__icon {
-  border-color: #d4e4fa;
+  border-color: #bbf7d0;
   background: var(--accent-wash);
   color: var(--accent-ink);
 }

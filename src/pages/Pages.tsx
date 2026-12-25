@@ -38,7 +38,7 @@ export function ServicesPage({ onDiscuss }: DiscussProps) {
         <Services onDiscuss={onDiscuss} />
       </div>
       <PageCta
-        variant="accent"
+        variant="ink"
         title={
           <>
             Not sure which one <em>fits?</em>
@@ -72,7 +72,7 @@ export function SolutionsPage({ onDiscuss }: DiscussProps) {
         <Solutions onDiscuss={onDiscuss} />
       </div>
       <PageCta
-        variant="sage"
+        variant="ink"
         title={
           <>
             Something else in <em>mind?</em>
@@ -141,7 +141,7 @@ export function ProcessPage() {
         <Process />
       </div>
       <PageCta
-        variant="cream"
+        variant="ink"
         title={
           <>
             Start with a <em>conversation.</em>
@@ -210,7 +210,7 @@ export function ReviewsPage() {
         <Reviews />
       </div>
       <PageCta
-        variant="accent"
+        variant="ink"
         title={
           <>
             Let us make your next project <em>simple.</em>
@@ -244,7 +244,7 @@ export function FaqPage() {
         <Faq />
       </div>
       <PageCta
-        variant="sage"
+        variant="ink"
         title={
           <>
             Just <em>ask.</em>

@@ -63,9 +63,9 @@
   --ph-body: rgba(246, 246, 241, 0.82);
   --ph-muted: rgba(246, 246, 241, 0.58);
   --ph-line: var(--line-dark);
-  --ph-card: #151d2e;
-  --ph-chrome: #151d2e;
-  --ph-surface: #070c17;
+  --ph-card: #0e2219;
+  --ph-chrome: #0e2219;
+  --ph-surface: #07130e;
 
   display: flex;
   align-items: center;
@@ -422,7 +422,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 82% 28%, rgba(37, 99, 235, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 28%, rgba(34, 197, 94, 0.2), transparent 46%),
     linear-gradient(0deg, rgba(7, 12, 23, 0.96) 0%, rgba(7, 12, 23, 0.08) 48%, rgba(7, 12, 23, 0.44) 100%);
 }
 
@@ -1037,15 +1037,16 @@
 
 .cta-band--ink {
   --cta-title: #fbfbf8;
-  --cta-text: rgba(246, 246, 241, 0.72);
-  --cta-muted: rgba(246, 246, 241, 0.5);
-  --cta-line: var(--line-dark);
-  --cta-panel: #151d2e;
+  --cta-text: rgba(246, 246, 241, 0.76);
+  --cta-muted: rgba(246, 246, 241, 0.56);
+  --cta-line: rgba(255, 255, 255, 0.12);
+  --cta-panel: radial-gradient(circle at 88% 16%, rgba(34, 197, 94, 0.18), transparent 52%),
+    linear-gradient(155deg, #102a20 0%, #091812 100%);
   background: var(--page-2);
 }
 
 .cta-band--accent {
-  --cta-line: #bfdbfe;
+  --cta-line: #bbf7d0;
   background: var(--accent-wash);
 }
 

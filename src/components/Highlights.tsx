@@ -1,6 +1,5 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { site } from '../data/site';
-import { Link } from '../lib/router';
 import { revealDelay, useReveal } from '../lib/useReveal';
 import './Highlights.css';
 
@@ -10,55 +9,60 @@ export function Highlights() {
   return (
     <section className="section highlights" id="highlights" ref={ref} aria-labelledby="highlights-title">
       <div className="container">
-        <div className="section-head section-head--center">
-          <h2 className="section-title reveal" id="highlights-title" style={revealDelay(0)}>
-            Less friction in the work. <em>More clarity</em> in the decisions.
-          </h2>
-          <p className="section-lede reveal" style={revealDelay(1)}>
-            A new tool should remove the steps your team dreads, not add another thing to manage.
-            Here is how we get there.
-          </p>
-        </div>
+        <div className="highlights__header">
+          <div>
+            <h2 className="section-title reveal" id="highlights-title" style={revealDelay(0)}>
+              Less friction in the work. <em>More clarity</em> in the decisions.
+            </h2>
+            <p className="section-lede reveal" style={revealDelay(1)}>
+              A new tool should remove the steps your team dreads, not add another thing to manage.
+              Here is how we get there.
+            </p>
+          </div>
 
-        <div className="highlights__stats reveal" style={revealDelay(1)}>
-          <div>
-            <strong>03</strong>
-            <span>core disciplines</span>
-          </div>
-          <div>
-            <strong>1:1</strong>
-            <span>clarity-first process</span>
-          </div>
-          <div>
-            <strong>Launch</strong>
-            <span>ready delivery model</span>
+          <div className="highlights__stats reveal" style={revealDelay(1)}>
+            <div>
+              <strong>03</strong>
+              <span>Core disciplines</span>
+            </div>
+            <div>
+              <strong>1:1</strong>
+              <span>Clarity-first process</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Code &amp; design ownership</span>
+            </div>
           </div>
         </div>
 
         <div className="highlights__grid">
           {site.highlights.map((item, index) => (
-            <article className="highlight reveal" key={item.title} style={revealDelay(index % 2, 90)}>
-              <span className="highlight__badge">{item.badge}</span>
+            <article
+              className={`highlight${index === 1 ? ' highlight--featured' : ''} reveal`}
+              key={item.title}
+              style={revealDelay(index % 3, 80)}
+            >
+              <div className="highlight__head">
+                <span className="highlight__badge">{item.badge}</span>
+                <span className="highlight__index" aria-hidden="true">
+                  0{index + 1}
+                </span>
+              </div>
               <h3>{item.title}</h3>
               <p>{item.summary}</p>
               <ul>
                 {item.details.map((detail) => (
                   <li key={detail}>
-                    <Check size={14} strokeWidth={2.4} aria-hidden="true" />
+                    <span className="highlight__check" aria-hidden="true">
+                      <Check size={12} strokeWidth={2.6} />
+                    </span>
                     {detail}
                   </li>
                 ))}
               </ul>
             </article>
           ))}
-        </div>
-
-        <div className="highlights__cta reveal" style={revealDelay(2)}>
-          <p>Know what is broken but not sure what to build? Start with a short conversation.</p>
-          <Link className="btn btn--accent" href="/contact">
-            Talk through your problem
-            <ArrowUpRight className="btn__icon" size={17} strokeWidth={2} aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Reviews · client feedback
+   Reviews · Editorial Client Feedback Cards
    ========================================================================== */
 
 .reviews {
@@ -9,26 +9,31 @@
 .reviews__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .review {
   display: flex;
   flex-direction: column;
-  padding: clamp(22px, 2.6vw, 30px);
+  padding: clamp(24px, 2.8vw, 32px);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
+  border-radius: 26px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcfb 100%);
+  box-shadow:
+    0 18px 40px -28px rgba(15, 23, 20, 0.2),
+    0 2px 8px rgba(15, 23, 20, 0.03);
   transition:
-    transform 0.4s var(--ease),
+    transform 0.34s var(--ease),
     border-color 0.3s var(--ease),
-    box-shadow 0.4s var(--ease);
+    box-shadow 0.34s var(--ease);
 }
 
 .review:hover {
   transform: translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: 0 30px 60px -46px rgba(12, 15, 13, 0.55);
+  border-color: #86efac;
+  box-shadow:
+    0 28px 54px -26px rgba(11, 34, 25, 0.22),
+    0 4px 12px rgba(15, 23, 20, 0.04);
 }
 
 .review__top {
@@ -36,17 +41,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   color: var(--accent-ink);
 }
 
 .review__chip {
-  padding: 4px 9px;
-  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border: 1px solid #bbf7d0;
   border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.64rem;
-  font-weight: 500;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -54,16 +60,16 @@
   flex: 1;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(0.98rem, 1.25vw, 1.06rem);
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.58;
+  line-height: 1.6;
 }
 
 .review__foot {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-top: 26px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
@@ -71,27 +77,28 @@
 
 .review__avatar {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex: none;
   place-items: center;
+  border: 1px solid #bbf7d0;
   border-radius: 50%;
-  background: var(--page-2);
-  color: var(--muted);
+  background: var(--accent-wash);
+  color: var(--accent-ink);
 }
 
 .review__person {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .review__name {
   color: var(--ink);
-  font-size: 0.85rem;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .review__role {

@@ -6,105 +6,69 @@ import { revealDelay, useReveal } from '../lib/useReveal';
 import { XMark } from './Wordmark';
 import './Hero.css';
 
-/**
- * Hero and the capability ticker that follows it.
- *
- * The hero is image led: one large live project preview with two smaller live
- * products layered around it. Real screenshots keep the opening honest and give
- * visitors something concrete to judge before they scroll.
- */
-
 const byId = (id: string) => projects.find((project) => project.id === id);
 const featuredProject = byId('famous-techx');
-const supportingProjects = [byId('famous-techx-pos'), byId('premium-academy')].filter(
-  (project): project is NonNullable<typeof project> => Boolean(project),
-);
+const mobileScreenshots: Record<string, string> = {
+  'famous-techx-pos': '/work/famous-techx-pos-mobile.jpg',
+  'famous-techx': '/work/famous-techx-mobile.jpg',
+  'premium-academy': '/work/premium-academy-mobile.jpg',
+};
 
-/**
- * Layered product showcase.
- *
- * A believable browser preview, two real supporting products, and a small
- * proof card. The patterns recur across the strongest product heroes: show the
- * work, then give the visitor a reason to trust it before scrolling.
- */
+const trioProjects = [
+  byId('famous-techx-pos'),
+  featuredProject,
+  byId('premium-academy'),
+].filter((project): project is NonNullable<typeof project> => Boolean(project));
+
 function HeroVisual() {
   return (
     <figure className="hero-visual">
       <span className="hero-visual__glow" aria-hidden="true" />
 
-      <div className="hero-visual__stage">
-        <div className="hero-visual__landscape" aria-hidden="true">
-          <span className="hero-visual__form hero-visual__form--stone" />
-          <span className="hero-visual__form hero-visual__form--moss" />
-          <span className="hero-visual__form hero-visual__form--sand" />
-        </div>
+      <div className="hero-trio">
+        {trioProjects.map((project, index) => {
+          const slot = index === 1 ? 'center' : index === 0 ? 'left' : 'right';
+          return (
+            <div className={`hero-phone hero-phone--${slot}`} key={project.id}>
+              <span className="hero-phone__btn hero-phone__btn--left" aria-hidden="true" />
+              <span className="hero-phone__btn hero-phone__btn--right" aria-hidden="true" />
 
-        <div className="hero-visual__window">
-          <div className="hero-visual__chrome">
-            <span className="hero-visual__dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="hero-visual__url">techxofficial.onrender.com</span>
-            <span className="hero-visual__chrome-mark" aria-hidden="true">
-              <XMark />
-            </span>
-          </div>
+              <div className="hero-phone__bezel">
+                <div className="hero-phone__screen">
+                  <div className="hero-phone__status" aria-hidden="true">
+                    <span>9:41</span>
+                    <div className="hero-phone__island">
+                      <span className="hero-phone__cam" />
+                    </div>
+                    <span className="hero-phone__icons">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </div>
 
-          <div className="hero-visual__screen">
-            <img
-              className="hero-visual__image"
-              src={featuredProject?.image ?? '/work/famous-techx.jpg'}
-              alt={featuredProject?.imageAlt ?? 'Famous TechX school management platform'}
-              width="900"
-              height="604"
-              decoding="async"
-            />
-          </div>
-        </div>
+                  <div className="hero-phone__appbar">
+                    <span className="hero-phone__dot" aria-hidden="true" />
+                    <span className="hero-phone__title">{project.title}</span>
+                    <span className="hero-phone__live">Live</span>
+                  </div>
 
-        {supportingProjects.map((project, index) => (
-          <div
-            className={`hero-visual__mini hero-visual__mini--${index + 1}`}
-            key={project.id}
-          >
-            <div className="hero-visual__mini-head">
-              <span className="hero-visual__mini-dot" aria-hidden="true" />
-              <span>{project.title}</span>
+                  <div className="hero-phone__viewport">
+                    <img
+                      src={mobileScreenshots[project.id] ?? project.image}
+                      alt={project.imageAlt}
+                      width="430"
+                      height="932"
+                      loading={slot === 'center' ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              width="900"
-              height="604"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        ))}
-
-        <div className="hero-visual__proof">
-          <span className="hero-visual__proof-icon">
-            <CheckCircle2 size={18} strokeWidth={2.2} aria-hidden="true" />
-          </span>
-          <span className="hero-visual__proof-copy">
-            <strong>Live and in use</strong>
-            <small>{featuredProject?.subtitle ?? 'School management platform'}</small>
-          </span>
-        </div>
+          );
+        })}
       </div>
-
-      <figcaption className="hero-visual__caption">
-        <span className="hero-visual__caption-mark">
-          <XMark />
-        </span>
-        <span>Built by TechX</span>
-        <Link className="hero-visual__caption-link" href="/work">
-          See more work
-          <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-        </Link>
-      </figcaption>
     </figure>
   );
 }
@@ -194,13 +158,6 @@ export function Hero() {
   );
 }
 
-/**
- * Quiet proof strip directly beneath the hero.
- *
- * The secondary link, availability note, and reassurance points used to sit
- * under the email field. Moving them here keeps the opening focused while the
- * details stay close enough to be useful before the visitor scrolls on.
- */
 export function HeroAssurance() {
   const ref = useReveal<HTMLElement>();
 
@@ -235,14 +192,6 @@ const tickerItems = [
   'Creative direction',
 ];
 
-/**
- * Capability marquee.
- *
- * The list is rendered twice and the track shifts by exactly -50%, which is
- * what makes the loop seamless. It is decorative repetition, so the whole
- * strip is hidden from assistive tech; the same capabilities are stated in the
- * hero and the services section.
- */
 export function Ticker() {
   return (
     <div className="ticker" aria-hidden="true">
