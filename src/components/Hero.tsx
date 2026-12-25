@@ -33,6 +33,12 @@ function HeroVisual() {
       <span className="hero-visual__glow" aria-hidden="true" />
 
       <div className="hero-visual__stage">
+        <div className="hero-visual__landscape" aria-hidden="true">
+          <span className="hero-visual__form hero-visual__form--stone" />
+          <span className="hero-visual__form hero-visual__form--moss" />
+          <span className="hero-visual__form hero-visual__form--sand" />
+        </div>
+
         <div className="hero-visual__window">
           <div className="hero-visual__chrome">
             <span className="hero-visual__dots" aria-hidden="true">
@@ -130,10 +136,10 @@ export function Hero() {
 
   const heroProgress = Math.min(scrollY / 520, 1);
   const visualStyle = {
-    '--hero-p': heroProgress,
-    transform: `translate3d(0, ${heroProgress * 36}px, 0) scale(${1 - heroProgress * 0.045})`,
+    '--hero-parallax': `${heroProgress * -12}px`,
+    transform: `translate3d(0, ${heroProgress * 18}px, 0) scale(${1 - heroProgress * 0.02})`,
     opacity: 1 - heroProgress * 0.12,
-  } as CSSProperties & { '--hero-p': number };
+  } as CSSProperties & { '--hero-parallax': string };
 
   const onCtaSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -152,27 +158,32 @@ export function Hero() {
 
           <p className="hero__lede">{site.hero.intro}</p>
 
-          <form className="hero__cta" onSubmit={onCtaSubmit}>
-            <label className="sr-only" htmlFor="hero-email">
-              Work email
-            </label>
-            <input
-              id="hero-email"
-              className="hero__input"
-              type="email"
-              name="email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder={site.hero.ctaPlaceholder ?? 'you@company.com'}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-            <button className="btn btn--ink hero__submit" type="submit">
-              {site.hero.primaryCta.label}
-              <ArrowRight className="btn__icon" size={17} strokeWidth={2} aria-hidden="true" />
-            </button>
-          </form>
-
+          <div className="hero__actions">
+            <form className="hero__cta" onSubmit={onCtaSubmit}>
+              <label className="sr-only" htmlFor="hero-email">
+                Work email
+              </label>
+              <input
+                id="hero-email"
+                className="hero__input"
+                type="email"
+                name="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder={site.hero.ctaPlaceholder ?? 'you@company.com'}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+              <button className="btn btn--ink hero__submit" type="submit">
+                {site.hero.primaryCta.label}
+                <ArrowRight className="btn__icon" size={17} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </form>
+            <Link className="hero__secondary" href={site.hero.secondaryCta.href}>
+              {site.hero.secondaryCta.label}
+              <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="hero__visual-wrap" style={visualStyle}>
@@ -197,10 +208,6 @@ export function HeroAssurance() {
     <section className="hero-assurance" ref={ref} aria-label="What to expect from TechX">
       <div className="container hero-assurance__inner">
         <div className="hero-assurance__intro reveal">
-          <Link className="text-link" href={site.hero.secondaryCta.href}>
-            {site.hero.secondaryCta.label}
-            <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-          </Link>
           {site.hero.finePrint ? <p className="micro">{site.hero.finePrint}</p> : null}
         </div>
 
